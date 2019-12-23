@@ -2,6 +2,21 @@ Log lines always start with the time in square brackets. This time is formatted 
 
 The rest of the data in the log line needs to be interpreted based on what type it is. See the following sections that describe each log line. The examples in these sections do not include the time prefix for brevity. Less important log lines have also been omitted.
 
+* [00: LogLine](https://github.com/lexxiesia/xiv_triggernometry/wiki/Regex-Log-Lines-Overview#00-logline)
+	* [Don't Write Triggers Against Game Log Lines](https://github.com/lexxiesia/xiv_triggernometry/wiki/Regex-Log-Lines-Overview#dont-write-triggers-against-game-log-lines)
+* [01: Change Zone](https://github.com/lexxiesia/xiv_triggernometry/wiki/Regex-Log-Lines-Overview#01-changezone)
+* [03: AddCombatant](https://github.com/lexxiesia/xiv_triggernometry/wiki/Regex-Log-Lines-Overview#03-addcombatant)
+* [04: RemoveCombatant](https://github.com/lexxiesia/xiv_triggernometry/wiki/Regex-Log-Lines-Overview#04-removecombatant)
+* [0D: CombatantHP](https://github.com/lexxiesia/xiv_triggernometry/wiki/Regex-Log-Lines-Overview#0d-combatanthp)
+* [14: NetworkStartsCasting](https://github.com/lexxiesia/xiv_triggernometry/wiki/Regex-Log-Lines-Overview#14-networkstartscasting)
+* [15: NetworkAbility](https://github.com/lexxiesia/xiv_triggernometry/wiki/Regex-Log-Lines-Overview#15-networkability)
+* [1A: NetworkBuff](https://github.com/lexxiesia/xiv_triggernometry/wiki/Regex-Log-Lines-Overview#1a-networkbuff)
+* [1B: NetworkTargetIcon (Head Markers)](https://github.com/lexxiesia/xiv_triggernometry/wiki/Regex-Log-Lines-Overview#1b-networktargeticon-head-markers)
+* [1E: NetworkBuffRemove](https://github.com/lexxiesia/xiv_triggernometry/wiki/Regex-Log-Lines-Overview#1e-networkbuffremove)
+* [21: Network6D (Actor Control Lines)](https://github.com/lexxiesia/xiv_triggernometry/wiki/Regex-Log-Lines-Overview#21-network6d-actor-control-lines)
+* [22: NetworkNameToggle](https://github.com/lexxiesia/xiv_triggernometry/wiki/Regex-Log-Lines-Overview#22-networknametoggle)
+* [23: NetworkTether](https://github.com/lexxiesia/xiv_triggernometry/wiki/Regex-Log-Lines-Overview#23-networktether)
+
 # 00: LogLine
 Structure: `00:[Message Type ID]:Message displayed in-game`
 
@@ -88,6 +103,7 @@ Examples:
 If you have the  **Include HP for Triggers**  setting turned on in the  **FFXIV Settings**  tab of ACT, then it will emit log lines for every percentage change of every entity.
 
 This is often used for phase change triggers.
+
 Structure:  `0D:[Target Name] HP at [HP-Value]%.`
 
 Examples:
@@ -129,9 +145,9 @@ Example:
 |4|Attack|Ability Name
 |5|40001299|Target Object ID
 |6|Striking Dummy|Target Name
-|7|710003|Ability Flags (see below)
-|8|9420000|Ability Damage (see below)
-|9-22|0|Special Case Shifts (see below)
+|7|710003|Ability Flags ([see below](https://github.com/lexxiesia/xiv_triggernometry/wiki/Regex-Log-Lines-Overview#ability-flags))
+|8|9420000|Ability Damage ([see below](https://github.com/lexxiesia/xiv_triggernometry/wiki/Regex-Log-Lines-Overview#ability-damage))
+|9-22|0|Special Case Shifts ([see below](https://github.com/lexxiesia/xiv_triggernometry/wiki/Regex-Log-Lines-Overview#special-case-shifts))
 |23|2778|Target Current HP
 |24|2778|Target Max HP
 |25|2778|Target Current MP
@@ -215,6 +231,11 @@ The other shift is that Plenary Indulgence lists the number of stacks in the fla
     
 6.  Zero damage targetless AoE (E0000000 target)  `16:103AAEE4:Knyssa Callistis:B1:Miasma II:E0000000::0:0:0:0:0:0:0:0:0:0:0:0:0:0:0:0::::::::::19400:40287:17649:17633:1000:1000:-0.656189:-3.799561:-5.960464E-08:`
 
+# 16: NetworkAOEAbility
+This is an ability usage in game that ends up hitting multiple actors or no actors at all.
+
+See:  [15: NetworkAbility](https://github.com/lexxiesia/xiv_triggernometry/wiki/Regex-Log-Lines-Overview#15-networkability)  for a discussion of the difference between  `NetworkAbility`  and  `NetworkAOEAbility`.
+
 # 1A: NetworkBuff
 This message is the "gains effect" message for players and mobs gaining effects whether they are good or bad.
 
@@ -267,7 +288,7 @@ Some examples of head markers are as follows:
 |00BF|Granite Gaol|E4S
 
 # 1E: NetworkBuffRemove
-This is the paired "end" message to the 1A: NetworkBuff "begin" message. This message corresponds to the loss of effects (either positive or negative).
+This is the paired "end" message to the [1A: NetworkBuff](https://github.com/lexxiesia/xiv_triggernometry/wiki/Regex-Log-Lines-Overview#1a-networkbuff) "begin" message. This message corresponds to the loss of effects (either positive or negative).
 
 Structure:  `1E:[ObjectId]:[Target Name] loses the effect of [Status] from [Source Name]`
 
@@ -298,7 +319,7 @@ Examples:
 
 ```
 
-The ZoneID is constant for a particular zone across games, but does not necessarily reflect the same ZoneID from the ChangeZone message.
+The ZoneID is constant for a particular zone across games, but does not necessarily reflect the same ZoneID from the [ChangeZone](https://github.com/lexxiesia/xiv_triggernometry/wiki/Regex-Log-Lines-Overview#01-changezone) message.
 
 Wipes on most raids and primals these days can be detected via this regex:  `21:........:40000010:`. However, this does not occur on some older fights, such as coil turns where there is a zone seal.
 
@@ -343,7 +364,7 @@ Examples:
 
 The type of tether in the above three lines are  `000E`,  `0006`, and  `0054`  respectively.
 
-Like  1B: NetworkTargetIcon (Head Markers), type is consistent across fights and represents a particular visual style of tether.
+Like [1B: NetworkTargetIcon (Head Markers)](https://github.com/lexxiesia/xiv_triggernometry/wiki/Regex-Log-Lines-Overview#1b-networktargeticon-head-markers), type is consistent across fights and represents a particular visual style of tether.
 
 There are also a number of examples where tethers are generated in some other way:
 
